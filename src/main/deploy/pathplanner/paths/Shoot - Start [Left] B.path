@@ -1,0 +1,54 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 2.2415074508101855,
+        "y": 4.908407407407408
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 2.0627726090037224,
+        "y": 4.600871624817744
+      },
+      "isLocked": false,
+      "linkedName": "Shoot [LEFT]"
+    },
+    {
+      "anchor": {
+        "x": 3.714386363636363,
+        "y": 7.43625
+      },
+      "prevControl": {
+        "x": 2.9929090909090905,
+        "y": 7.621772727272727
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "Neutral Enter [Left]"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 4.0,
+    "maxAcceleration": 3.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": -178.66778014613027
+  },
+  "reversed": false,
+  "folder": null,
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": -21.928246933663402
+  },
+  "useDefaultConstraints": true
+}
