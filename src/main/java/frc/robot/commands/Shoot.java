@@ -2,6 +2,7 @@ package frc.robot.commands;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Constants;
+import frc.robot.subsystems.LEDS;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.feeder.Feeder;
 import frc.robot.subsystems.intake.Intake;
@@ -43,8 +44,10 @@ public class Shoot extends Command {
 
 
         if( drive.isRobotFacingHub() && shooter.isShooterAtTargetRPM() ) {
+            LEDS.startShooterShooting();
             feeder.startFeed();
         } else {
+            LEDS.startShooterNonShooting();
             feeder.stopFeed();
         }
     }
@@ -69,5 +72,6 @@ public class Shoot extends Command {
         feeder.stopFeed();
         intake.stopIntake();
         intake.setIntakePosition( 0 );
+        LEDS.clearLED();
     }
 }

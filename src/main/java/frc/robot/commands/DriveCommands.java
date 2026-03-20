@@ -117,10 +117,12 @@ public class DriveCommands {
                             PoseUtilities.getGoalPose( drive.getPose() ).getRotation().getRadians();
                     angleRelative = MathUtil.angleModulus( angleRelative );
 
+
                     drive.setAngleRelativeToHubRadians( angleRelative );
                     Logger.recordOutput( "Drive/Angle Difference To Hub", angleRelative);
                     Logger.recordOutput( "Drive/Is Robot Facing Hub", drive.isRobotFacingHub() );
                     Logger.recordOutput( "Drive/AutoAimGoalPose", PoseUtilities.getGoalPose( drive.getPose() ) );
+
 
                     if( rotateToTag.getAsBoolean() && drive.shouldRotateToHub() ) {
                         omega = angleController.calculate(

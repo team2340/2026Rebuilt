@@ -1,5 +1,7 @@
 package frc.robot.subsystems.shooter;
 
+import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.util.Units;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 import frc.robot.subsystems.drive.Drive;
@@ -30,8 +32,10 @@ public class Shooter extends SubsystemBase {
     public void periodic() {
         io.updateInputs( inputs );
 
-
         double distanceFromHub = PoseUtilities.getDistanceFromGoal( drive );
+
+        Constants.HUB_ANGLE_TOLERANCE = Rotation2d.fromRadians( Math.atan( 20.85 / Units.metersToInches(distanceFromHub) ) / 2 );
+
         if( enabled ) {
             if( rpmOverride > 0 ){
                 desiredRPM = rpmOverride;
@@ -49,6 +53,7 @@ public class Shooter extends SubsystemBase {
         Logger.recordOutput("Shooter/Distance-To-Hub", df.format( distanceFromHub ));
         Logger.recordOutput("Shooter/Desired RPM", desiredRPM );
         Logger.recordOutput("Shooter/Is at Desired RPM", isShooterAtTargetRPM() );
+        Logger.recordOutput("Shooter/Angle Difference To Hub Tolerance", Constants.HUB_ANGLE_TOLERANCE.getDegrees());
 
         io.setShooterRPM( desiredRPM );
 

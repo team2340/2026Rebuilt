@@ -41,7 +41,7 @@ public final class Constants {
 
   // Tolerance of how far off the robot can be to the desired angle pointing to the hub. If this number is higher,
   // then the robot can be further pointed away from the hub before the shooter turns on
-  public static final Rotation2d HUB_ANGLE_TOLERANCE = Rotation2d.fromDegrees( 3 ); //TODO: Change this to be variable
+  public static Rotation2d HUB_ANGLE_TOLERANCE = Rotation2d.fromDegrees( 3 );
 
   public static final double AUTO_ROTATE_ANGLE_OFFSET = Rotation2d.k180deg.getRadians();
 

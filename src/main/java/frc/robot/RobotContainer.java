@@ -62,7 +62,7 @@ public class RobotContainer {
   private final CommandXboxController controller = new CommandXboxController(0);
   private final CommandJoystick streamDeck = new CommandJoystick(1);
   // Dashboard inputs
-  private final LoggedDashboardChooser<Command> autoChooser;
+  public static LoggedDashboardChooser<Command> autoChooser;
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
@@ -91,7 +91,7 @@ public class RobotContainer {
         intake = new Intake( new IntakeIOSparkMax() );
 
         climber = new Climber( new ClimberIOSparkMax() );
-        leds = new LEDS();
+        leds = new LEDS(drive);
         break;
 
       case SIM:
@@ -102,7 +102,7 @@ public class RobotContainer {
                 new ModuleIOSim(),
                 new ModuleIOSim(),
                 new ModuleIOSim());
-        leds = new LEDS();     
+        leds = new LEDS(drive);
 
         vision = new Vision(
                 drive::addVisionMeasurement,
@@ -135,7 +135,7 @@ public class RobotContainer {
         intake = new Intake( new IntakeIO() {} );
 
         climber = new Climber( new ClimberIO() {} );
-        leds = new LEDS();
+        leds = new LEDS(drive);
         break;
     }
 
