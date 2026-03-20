@@ -53,7 +53,7 @@ public class Intake extends SubsystemBase {
         inputs.pivotGoalPosition = intakePivotGoalPosition;
 
         if( pivotPIDController.atSetpoint() && inputs.pivotGoalPosition != 0) {
-            inputs.pivotGoalPosition = 0;
+            //inputs.pivotGoalPosition = 0;
         }
         
         if(
