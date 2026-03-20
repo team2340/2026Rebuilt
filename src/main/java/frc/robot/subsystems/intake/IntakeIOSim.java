@@ -18,13 +18,13 @@ public class IntakeIOSim implements IntakeIO {
     private double rpm = 0;
     SingleJointedArmSim armSim = new SingleJointedArmSim(
             motorSim,
-            100,
-            0.01,
+            300,
+            0.5,
             Units.inchesToMeters(12),
             Units.degreesToRadians( 0 ),
             Units.degreesToRadians( 90 ),
             false,
-            Units.degreesToRadians( -90 ) );
+            Units.degreesToRadians( 0 ) );
 
 
     SparkMax pivotSparkMax = new SparkMax(14, SparkLowLevel.MotorType.kBrushless);
@@ -34,7 +34,7 @@ public class IntakeIOSim implements IntakeIO {
 
     private final Mechanism2d intakePivotMech = new Mechanism2d( 3, 3 );
     MechanismRoot2d intakePivotRoot = intakePivotMech.getRoot( "IntakePivot", 0.5, 0.5 );
-    MechanismLigament2d intakePivot = intakePivotRoot.append( new MechanismLigament2d( "arm", 2, -90, 3, new Color8Bit( Color.kPurple) ) );
+    MechanismLigament2d intakePivot = intakePivotRoot.append( new MechanismLigament2d( "arm", 2, 90, 3, new Color8Bit( Color.kPurple) ) );
 
     public IntakeIOSim() {
         SmartDashboard.putData( "IntakePivot", intakePivotMech );

@@ -16,8 +16,7 @@ public class Shoot extends Command {
     private final Intake intake;
     private Intake.ArmPosition desiredArm = ArmPosition.HALF_UP;
     double timeout = 0;
-    double timeoutThreshold = 100;
-    int iteration = 0;
+    double timeoutThreshold = 200;
 
     public Shoot( Shooter shooter, Drive drive, Feeder feeder, Intake intake ){
         this.shooter = shooter;
@@ -30,15 +29,23 @@ public class Shoot extends Command {
     @Override
     public void execute() {
         timeout += 1;
-        if( (  desiredArm == ArmPosition.HALF_UP) && timeout >= timeoutThreshold ) {
+
+        // Jostle the intake and box so the fuel can be sent through
+        if( timeout % 25 == 0 && timeout < timeoutThreshold ) {
+            if( desiredArm == ArmPosition.DOWN ) {
+                desiredArm = ArmPosition.SMALL_UP;
+                intake.setIntakePosition( desiredArm );
+            } else if( desiredArm == ArmPosition.SMALL_UP || desiredArm == ArmPosition.HALF_UP) {
+                desiredArm = ArmPosition.DOWN;
+                intake.setIntakePosition( desiredArm );
+            }
+        } else if( (desiredArm == ArmPosition.HALF_UP ) && timeout >= timeoutThreshold ) {
             desiredArm = ArmPosition.DOWN;
             intake.setIntakePosition(desiredArm);
-            timeout =0;
-            iteration = 0;
-        } else if ( (   desiredArm == ArmPosition.DOWN ) && timeout >= timeoutThreshold) {
+            timeout = 0;
+        } else if ( (desiredArm == ArmPosition.DOWN || desiredArm == ArmPosition.SMALL_UP ) && timeout >= timeoutThreshold) {
             desiredArm = ArmPosition.HALF_UP;
             timeout = 0;
-            iteration = 0;
             intake.setIntakePosition(desiredArm);
         }
 
@@ -54,10 +61,11 @@ public class Shoot extends Command {
 
     @Override
     public void initialize() {
+        timeout = 0;
         shooter.clearRPMOverride();
         shooter.setShooterEnabled( true );
         intake.setPivotSpeed( Constants.PIVOT_MAX_SPEED );
-        intake.setIntakePosition( Intake.ArmPosition.HALF_UP );
+        intake.setIntakePosition( ArmPosition.SMALL_UP );
         intake.runIntake();
     }
 

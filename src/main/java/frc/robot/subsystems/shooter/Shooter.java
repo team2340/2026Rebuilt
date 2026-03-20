@@ -7,6 +7,7 @@ import frc.robot.Constants;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.util.PoseUtilities;
 import org.littletonrobotics.junction.Logger;
+import org.littletonrobotics.junction.networktables.LoggedNetworkBoolean;
 import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
 import java.text.DecimalFormat;
@@ -19,6 +20,7 @@ public class Shooter extends SubsystemBase {
     private boolean enabled = false;
     private static final LoggedNetworkNumber runShooterManually = new LoggedNetworkNumber( "/Tuning/ShooterManualRPM", 0 );
     private static final LoggedNetworkNumber shooterRPMTrim = new LoggedNetworkNumber( "/Tuning/ShooterRPMTrim",0 );
+    private static final LoggedNetworkBoolean alwaysRunShooter = new LoggedNetworkBoolean( "/Tuning/ShooterAlwaysRun", false );
     private double rpmOverride = 0;
 
     DecimalFormat df = new DecimalFormat("#.###");
@@ -36,7 +38,8 @@ public class Shooter extends SubsystemBase {
 
         Constants.HUB_ANGLE_TOLERANCE = Rotation2d.fromRadians( Math.atan( 20.85 / Units.metersToInches(distanceFromHub) ) / 2 );
 
-        if( enabled ) {
+
+        if( enabled || alwaysRunShooter.get() ) {
             if( rpmOverride > 0 ){
                 desiredRPM = rpmOverride;
             } else if( runShooterManually.get() > 0 ){
