@@ -46,22 +46,22 @@ public final class Constants {
   public static final double AUTO_ROTATE_ANGLE_OFFSET = Rotation2d.k180deg.getRadians();
 
   public static final double FEEDER_kS = 0.0000;
-  public static final double FEEDER_kV = 0.0035;
+  public static final double FEEDER_kV = 0.0022;
   public static final double FEEDER_kA = 0;
-  public static final double FEEDER_kP = 0.0001;
+  public static final double FEEDER_kP = 0.0003;
   public static final double FEEDER_kI = 0;
-  public static final double FEEDER_kD = 0.0001;
-  public static final double FEEDER_MAX_ACCELERATION = 5000;
+  public static final double FEEDER_kD = 0.00001;
+  public static final double FEEDER_MAX_ACCELERATION = 10000;
 
 
   public static final double SHOOTER_kS = 0.0;
   public static final double SHOOTER_kV = 0.0023;
   public static final double SHOOTER_kA = 0;
-  public static final double SHOOTER_kP = 0.0002;
+  public static final double SHOOTER_kP = 0.0006;
   public static final double SHOOTER_kI = 0;
-  public static final double SHOOTER_kD = 0.0003;
-  public static final double SHOOTER_MAX_ACCELERATION = 2000;
-  public static final double SHOOTER_IS_AT_RPM_THRESHOLD = 100; // The deviation from the desired RPM that the shooter can be to be considered "ready to shoot"
+  public static final double SHOOTER_kD = 0.0001;
+  public static final double SHOOTER_MAX_ACCELERATION = 3000;
+  public static final double SHOOTER_IS_AT_RPM_THRESHOLD = 200; // The deviation from the desired RPM that the shooter can be to be considered "ready to shoot"
   public static final InterpolatingDoubleTreeMap SHOOTER_DISTANCE_TO_RPM_TABLE = new InterpolatingDoubleTreeMap();
   static {
     // First value is distance in meters, second value is the RPM that the robot can score in

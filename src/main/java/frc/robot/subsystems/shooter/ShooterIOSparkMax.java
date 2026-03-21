@@ -27,6 +27,11 @@ public class ShooterIOSparkMax implements ShooterIO{
                 .kA( Constants.SHOOTER_kA )
                 .kS( Constants.SHOOTER_kS );
 
+        config.encoder
+                .uvwMeasurementPeriod(8)
+                .quadratureAverageDepth(2)
+                .quadratureMeasurementPeriod(8);
+
         config.closedLoop.maxMotion
                 .maxAcceleration( Constants.SHOOTER_MAX_ACCELERATION );
         config.smartCurrentLimit( 40 );

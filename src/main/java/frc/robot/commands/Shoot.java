@@ -16,7 +16,7 @@ public class Shoot extends Command {
     private final Intake intake;
     private Intake.ArmPosition desiredArm = ArmPosition.HALF_UP;
     double timeout = 0;
-    double timeoutThreshold = 200;
+    double timeoutThreshold = 120;
 
     public Shoot( Shooter shooter, Drive drive, Feeder feeder, Intake intake ){
         this.shooter = shooter;
