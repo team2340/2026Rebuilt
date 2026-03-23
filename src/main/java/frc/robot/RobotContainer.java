@@ -67,7 +67,8 @@ public class RobotContainer {
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
     CameraServer.startAutomaticCapture();
-    MatchUtils matchUtils = new MatchUtils();
+    MatchUtils matchUtils = new MatchUtils( controller::isConnected, streamDeck::isConnected );
+
     switch (Constants.currentMode) {
       case REAL:
         // Real robot, instantiate hardware IO implementations

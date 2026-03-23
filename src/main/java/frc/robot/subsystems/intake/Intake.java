@@ -109,6 +109,10 @@ public class Intake extends SubsystemBase {
         tuningPivotSpeed.set( speed );
     }
     public void setIntakePosition( double position ) {
+        if( position < ArmPosition.UP.encoderPosition && position != 0) {
+            position = ArmPosition.UP.encoderPosition;
+        }
+
         intakePivotGoalPosition = position;
         pivotPIDController.reset( inputs.pivotPosition );
         pivotPIDController.setGoal( intakePivotGoalPosition );

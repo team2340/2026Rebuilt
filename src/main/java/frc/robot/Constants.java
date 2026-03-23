@@ -65,11 +65,15 @@ public final class Constants {
   public static final InterpolatingDoubleTreeMap SHOOTER_DISTANCE_TO_RPM_TABLE = new InterpolatingDoubleTreeMap();
   static {
     // First value is distance in meters, second value is the RPM that the robot can score in
+    /* RIT Values
     SHOOTER_DISTANCE_TO_RPM_TABLE.put(0.0, 1000.0);
     SHOOTER_DISTANCE_TO_RPM_TABLE.put(2.72, 2100.0);
     SHOOTER_DISTANCE_TO_RPM_TABLE.put(3.77, 2610.0);
     SHOOTER_DISTANCE_TO_RPM_TABLE.put(5.0, 3250.0);
+     */
 
+    /* Albany Values */
+    SHOOTER_DISTANCE_TO_RPM_TABLE.put(3.0, 1800.0);
 
   }
 
