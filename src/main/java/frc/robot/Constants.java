@@ -57,9 +57,9 @@ public final class Constants {
   public static final double SHOOTER_kS = 0.0;
   public static final double SHOOTER_kV = 0.0023;
   public static final double SHOOTER_kA = 0;
-  public static final double SHOOTER_kP = 0.0006;
+  public static final double SHOOTER_kP = 0.001;
   public static final double SHOOTER_kI = 0;
-  public static final double SHOOTER_kD = 0.0001;
+  public static final double SHOOTER_kD = 0.000;
   public static final double SHOOTER_MAX_ACCELERATION = 3000;
   public static final double SHOOTER_IS_AT_RPM_THRESHOLD = 200; // The deviation from the desired RPM that the shooter can be to be considered "ready to shoot"
   public static final InterpolatingDoubleTreeMap SHOOTER_DISTANCE_TO_RPM_TABLE = new InterpolatingDoubleTreeMap();
@@ -73,7 +73,11 @@ public final class Constants {
      */
 
     /* Albany Values */
-    SHOOTER_DISTANCE_TO_RPM_TABLE.put(3.0, 1800.0);
+    SHOOTER_DISTANCE_TO_RPM_TABLE.put(2.05, 2320.0);
+    SHOOTER_DISTANCE_TO_RPM_TABLE.put(3.58, 3000.0);
+    SHOOTER_DISTANCE_TO_RPM_TABLE.put(2.36, 2500.0);
+    SHOOTER_DISTANCE_TO_RPM_TABLE.put(5.02, 3500.0);
+
 
   }
 

@@ -15,7 +15,7 @@ import frc.robot.util.SparkUtil;
 public class IntakeIOSparkMax implements IntakeIO{
     SparkMax intakeSparkMax = new SparkMax( 15, SparkLowLevel.MotorType.kBrushless );
     SparkMax pivotSparkMax = new SparkMax( 14, SparkLowLevel.MotorType.kBrushless );
-    private DutyCycleEncoder pivotEncoder = new DutyCycleEncoder(0);
+    private DutyCycleEncoder pivotEncoder = new DutyCycleEncoder(1);
 
     public IntakeIOSparkMax() {
 

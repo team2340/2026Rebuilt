@@ -10,7 +10,6 @@ import com.revrobotics.spark.config.SparkMaxConfig;
 
 public class ClimberIOSparkMax implements ClimberIO {
     private SparkMax sparkMax = new SparkMax( 12, SparkLowLevel.MotorType.kBrushless );
-    private SparkMax latchSparkMax = new SparkMax( 13, SparkLowLevel.MotorType.kBrushless );
     public ClimberIOSparkMax(){
         SparkMaxConfig config = new SparkMaxConfig();
         config.idleMode( SparkBaseConfig.IdleMode.kBrake );
@@ -29,12 +28,10 @@ public class ClimberIOSparkMax implements ClimberIO {
         SparkMaxConfig latchConfig = new SparkMaxConfig();
         latchConfig.smartCurrentLimit( 20 );
         latchConfig.idleMode( SparkBaseConfig.IdleMode.kBrake );
-        latchSparkMax.configure( latchConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters );
     }
 
     @Override
     public void setLatchZero() {
-        latchSparkMax.getEncoder().setPosition( 0 );
     }
 
     @Override
@@ -44,7 +41,6 @@ public class ClimberIOSparkMax implements ClimberIO {
 
     @Override
     public void runLatch( double speed ) {
-        latchSparkMax.set( speed );
     }
 
     @Override
@@ -59,9 +55,5 @@ public class ClimberIOSparkMax implements ClimberIO {
         if( inputs.isTopLimitSwitchActivated ) {
             sparkMax.getEncoder().setPosition( 105 );
         }
-
-        inputs.latchCurrent = latchSparkMax.getOutputCurrent();
-        inputs.latchSpeed = latchSparkMax.getEncoder().getVelocity();
-        inputs.latchPosition = latchSparkMax.getEncoder().getPosition();
     }
 }

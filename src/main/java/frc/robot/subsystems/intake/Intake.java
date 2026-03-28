@@ -15,7 +15,7 @@ public class Intake extends SubsystemBase {
     public enum ArmPosition {
         UP(0.580),
         SMALL_UP(0.80),
-        HALF_UP(0.730),
+        HALF_UP(0.700),
         DOWN(0.830);
 
         public final double encoderPosition;
