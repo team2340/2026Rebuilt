@@ -19,7 +19,7 @@ public class Shoot extends Command {
     private final Intake intake;
     private Intake.ArmPosition desiredArm = ArmPosition.HALF_UP;
     double timeout = 0;
-    double timeoutThreshold = 120;
+    double timeoutThreshold = 90;
     int iterations = 0;
     private double timeSinceLastRun = 0;
 
@@ -55,47 +55,52 @@ public class Shoot extends Command {
 
 
         // Jostle the intake and box so the fuel can be sent through
-        if( timeout % 25 == 0 && timeout < timeoutThreshold ) {
-            if( desiredArm == ArmPosition.DOWN ) {
-                desiredArm = ArmPosition.SMALL_UP;
-                intake.setIntakePosition( desiredArm.encoderPosition - iterationOffset );
-            } else if( desiredArm == ArmPosition.SMALL_UP || desiredArm == ArmPosition.HALF_UP) {
+        if( timeout >= 0 ) {
+            if( timeout % 50 == 0 && timeout < timeoutThreshold ) {
+                if( desiredArm == ArmPosition.DOWN ) {
+                    desiredArm = ArmPosition.SMALL_UP;
+                    intake.setIntakePosition( desiredArm.encoderPosition - iterationOffset );
+                } else if( desiredArm == ArmPosition.SMALL_UP || desiredArm == ArmPosition.HALF_UP) {
+                    desiredArm = ArmPosition.DOWN;
+                    intake.setIntakePosition( desiredArm.encoderPosition - iterationOffset );
+                }
+            } else if( (desiredArm == ArmPosition.HALF_UP ) && timeout >= timeoutThreshold ) {
                 desiredArm = ArmPosition.DOWN;
-                intake.setIntakePosition( desiredArm.encoderPosition - iterationOffset );
+                intake.setIntakePosition(desiredArm.encoderPosition - iterationOffset);
+                timeout = 0;
+                iterations += 1;
+            } else if ( (desiredArm == ArmPosition.DOWN || desiredArm == ArmPosition.SMALL_UP ) && timeout >= timeoutThreshold) {
+                desiredArm = ArmPosition.HALF_UP;
+                timeout = 0;
+                iterations += 1;
+                intake.setIntakePosition(desiredArm.encoderPosition - iterationOffset);
             }
-        } else if( (desiredArm == ArmPosition.HALF_UP ) && timeout >= timeoutThreshold ) {
-            desiredArm = ArmPosition.DOWN;
-            intake.setIntakePosition(desiredArm.encoderPosition - iterationOffset);
-            timeout = 0;
-            iterations += 1;
-        } else if ( (desiredArm == ArmPosition.DOWN || desiredArm == ArmPosition.SMALL_UP ) && timeout >= timeoutThreshold) {
-            desiredArm = ArmPosition.HALF_UP;
-            timeout = 0;
-            iterations += 1;
-            intake.setIntakePosition(desiredArm.encoderPosition - iterationOffset);
         }
+
     }
 
     private void jostle1(){
         timeout += 1;
 
         // Jostle the intake and box so the fuel can be sent through
-        if( timeout % 25 == 0 && timeout < timeoutThreshold ) {
-            if( desiredArm == ArmPosition.DOWN ) {
-                desiredArm = ArmPosition.SMALL_UP;
-                intake.setIntakePosition( desiredArm );
-            } else if( desiredArm == ArmPosition.SMALL_UP || desiredArm == ArmPosition.HALF_UP) {
+        if( timeout >= 0 ) {
+            if( timeout % 25 == 0 && timeout < timeoutThreshold ) {
+                if( desiredArm == ArmPosition.DOWN ) {
+                    desiredArm = ArmPosition.SMALL_UP;
+                    intake.setIntakePosition( desiredArm );
+                } else if( desiredArm == ArmPosition.SMALL_UP || desiredArm == ArmPosition.HALF_UP ) {
+                    desiredArm = ArmPosition.DOWN;
+                    intake.setIntakePosition( desiredArm );
+                }
+            } else if( ( desiredArm == ArmPosition.HALF_UP ) && timeout >= timeoutThreshold ) {
                 desiredArm = ArmPosition.DOWN;
                 intake.setIntakePosition( desiredArm );
+                timeout = 0;
+            } else if( ( desiredArm == ArmPosition.DOWN || desiredArm == ArmPosition.SMALL_UP ) && timeout >= timeoutThreshold ) {
+                desiredArm = ArmPosition.HALF_UP;
+                timeout = 0;
+                intake.setIntakePosition( desiredArm );
             }
-        } else if( (desiredArm == ArmPosition.HALF_UP ) && timeout >= timeoutThreshold ) {
-            desiredArm = ArmPosition.DOWN;
-            intake.setIntakePosition(desiredArm);
-            timeout = 0;
-        } else if ( (desiredArm == ArmPosition.DOWN || desiredArm == ArmPosition.SMALL_UP ) && timeout >= timeoutThreshold) {
-            desiredArm = ArmPosition.HALF_UP;
-            timeout = 0;
-            intake.setIntakePosition(desiredArm);
         }
     }
 

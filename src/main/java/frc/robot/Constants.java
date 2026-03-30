@@ -74,8 +74,8 @@ public final class Constants {
 
     /* Albany Values */
     SHOOTER_DISTANCE_TO_RPM_TABLE.put(2.05, 2320.0);
-    SHOOTER_DISTANCE_TO_RPM_TABLE.put(3.58, 3000.0);
     SHOOTER_DISTANCE_TO_RPM_TABLE.put(2.36, 2500.0);
+    SHOOTER_DISTANCE_TO_RPM_TABLE.put(3.58, 3000.0);
     SHOOTER_DISTANCE_TO_RPM_TABLE.put(5.02, 3500.0);
 
 

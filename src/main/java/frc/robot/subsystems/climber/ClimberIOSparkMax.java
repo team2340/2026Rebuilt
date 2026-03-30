@@ -24,23 +24,11 @@ public class ClimberIOSparkMax implements ClimberIO {
         config.limitSwitch.forwardLimitSwitchTriggerBehavior( LimitSwitchConfig.Behavior.kStopMovingMotorAndSetPosition );
 
         sparkMax.configure( config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters );
-
-        SparkMaxConfig latchConfig = new SparkMaxConfig();
-        latchConfig.smartCurrentLimit( 20 );
-        latchConfig.idleMode( SparkBaseConfig.IdleMode.kBrake );
-    }
-
-    @Override
-    public void setLatchZero() {
     }
 
     @Override
     public void setElevatorSpeed( double speed ) {
         sparkMax.set( speed );
-    }
-
-    @Override
-    public void runLatch( double speed ) {
     }
 
     @Override

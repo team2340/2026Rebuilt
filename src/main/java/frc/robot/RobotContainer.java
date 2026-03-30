@@ -244,13 +244,6 @@ public class RobotContainer {
     Command climb = new Climb( climber );
     streamDeck.button( 4 ).whileTrue( climb );
 
-    // Latch
-    Command latch = new Latch( climber );
-    streamDeck.button( 5 ).onTrue( Commands.race(
-            latch,
-            new WaitCommand( 1 )
-    )).onFalse( new InstantCommand( climber::stopLatch ) );
-
     streamDeck.button( 7 ).onTrue( new InstantCommand( climber::goToTopPosition ) ).onFalse( new InstantCommand( climber::stopElevator ) );
     streamDeck.button( 6 ).onTrue( new InstantCommand( climber::goToBottomPosition ) ).onFalse( new InstantCommand( climber::stopElevator ) );
 

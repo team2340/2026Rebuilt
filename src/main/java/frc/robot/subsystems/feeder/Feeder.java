@@ -14,7 +14,7 @@ public class Feeder extends SubsystemBase {
     private final LoggedNetworkNumber feedDuration = new LoggedNetworkNumber( "/Tuning/Feeder/feedDuration", 10000 );
     private final LoggedNetworkNumber feedReverseDuration = new LoggedNetworkNumber( "/Tuning/Feeder/feedReverseDuration", 0 );
 
-    private final LoggedNetworkNumber feedRPM = new LoggedNetworkNumber( "/Tuning/Feeder/RPM", 2500 );
+    private final LoggedNetworkNumber feedRPM = new LoggedNetworkNumber( "/Tuning/Feeder/RPM", 5500 );
     public Feeder( FeederIO io) {
         this.io = io;
     }
