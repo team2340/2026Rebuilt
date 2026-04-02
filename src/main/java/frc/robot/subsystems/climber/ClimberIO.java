@@ -15,4 +15,5 @@ public interface ClimberIO {
 
     default void updateInputs( ClimberIOInputs inputs ){}
     default void setElevatorSpeed(double speed){}
+    default void setElevatorVoltage(double voltage){}
 }

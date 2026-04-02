@@ -22,6 +22,7 @@ import frc.robot.commands.*;
 import frc.robot.subsystems.LEDS;
 import frc.robot.subsystems.climber.Climber;
 import frc.robot.subsystems.climber.ClimberIO;
+import frc.robot.subsystems.climber.ClimberIOSim;
 import frc.robot.subsystems.climber.ClimberIOSparkMax;
 import frc.robot.subsystems.drive.*;
 import frc.robot.subsystems.feeder.Feeder;
@@ -66,7 +67,7 @@ public class RobotContainer {
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
-    CameraServer.startAutomaticCapture();
+    //CameraServer.startAutomaticCapture();
     MatchUtils matchUtils = new MatchUtils( controller::isConnected, streamDeck::isConnected );
 
     switch (Constants.currentMode) {
@@ -116,7 +117,7 @@ public class RobotContainer {
 
         intake = new Intake( new IntakeIOSim() );
 
-        climber = new Climber( new ClimberIO() {} );
+        climber = new Climber( new ClimberIOSim() );
         break;
 
       default:

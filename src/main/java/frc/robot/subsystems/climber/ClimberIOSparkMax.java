@@ -2,16 +2,22 @@ package frc.robot.subsystems.climber;
 
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
+import com.revrobotics.spark.FeedbackSensor;
+import com.revrobotics.spark.SparkBase;
 import com.revrobotics.spark.SparkLowLevel;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.LimitSwitchConfig;
 import com.revrobotics.spark.config.SparkBaseConfig;
 import com.revrobotics.spark.config.SparkMaxConfig;
+import frc.robot.Constants;
+import frc.robot.util.TunableSparkMaxClosedLoop;
 
 public class ClimberIOSparkMax implements ClimberIO {
     private SparkMax sparkMax = new SparkMax( 12, SparkLowLevel.MotorType.kBrushless );
+
+    SparkMaxConfig config = new SparkMaxConfig();
+
     public ClimberIOSparkMax(){
-        SparkMaxConfig config = new SparkMaxConfig();
         config.idleMode( SparkBaseConfig.IdleMode.kBrake );
 
         config.inverted( false );
@@ -29,6 +35,11 @@ public class ClimberIOSparkMax implements ClimberIO {
     @Override
     public void setElevatorSpeed( double speed ) {
         sparkMax.set( speed );
+    }
+
+    @Override
+    public void setElevatorVoltage( double voltage ) {
+        sparkMax.setVoltage( voltage );
     }
 
     @Override

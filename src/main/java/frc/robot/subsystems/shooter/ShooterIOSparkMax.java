@@ -16,7 +16,6 @@ public class ShooterIOSparkMax implements ShooterIO{
 
     SparkMax sparkMax = new SparkMax( 10, SparkLowLevel.MotorType.kBrushless );
     SparkMax sparkMax2 = new SparkMax( 9, SparkLowLevel.MotorType.kBrushless );
-    private SparkMax agitatorSparkMax = new SparkMax( 13, SparkLowLevel.MotorType.kBrushless );
 
     TunableSparkMaxClosedLoop tunableSparkMaxClosedLoop = new TunableSparkMaxClosedLoop( "Shooter",
         0,
@@ -76,10 +75,8 @@ public class ShooterIOSparkMax implements ShooterIO{
     public void setShooterRPM( double rpm ) {
         if( rpm == 0 ){
             sparkMax.set( 0 );
-            agitatorSparkMax.set( 0 );
         } else {
             sparkMax.getClosedLoopController().setSetpoint( rpm, SparkBase.ControlType.kMAXMotionVelocityControl );
-            //agitatorSparkMax.set( -0.25 );
         }
     }
 }

@@ -53,6 +53,13 @@ public final class Constants {
   public static final double FEEDER_kD = 0.00001;
   public static final double FEEDER_MAX_ACCELERATION = 10000;
 
+  public static final double CLIMBER_kS = 0;
+  public static final double CLIMBER_kV = 0;
+  public static final double CLIMBER_kG = 0;
+  public static final double CLIMBER_kP = 1;
+  public static final double CLIMBER_kI = 0;
+  public static final double CLIMBER_kD = 0;
+  public static final double CLIMBER_MAX_ACCELERATION = 1000;
 
   public static final double SHOOTER_kS = 0.0;
   public static final double SHOOTER_kV = 0.0023;
