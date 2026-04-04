@@ -41,11 +41,12 @@ public class Climber extends SubsystemBase {
         }
 
         if( inputs.hasBeenHomed && runPIDControl ){
-            double voltage = MathUtil.clamp( pidController.calculate( inputs.currentElevatorPosition ), -12, 12 );
+            double voltage = MathUtil.clamp( elevatorFeedforward.calculate( pidController.getSetpoint().velocity ) + pidController.calculate( inputs.currentElevatorPosition ), -12, 12 );
             climberIO.setElevatorVoltage( voltage );
         }
 
         Logger.processInputs("Climber", inputs);
+        Logger.recordOutput( "Climber/ElevatorGoalPosition", pidController.getGoal().position );
     }
 
     public void stopElevator(){

@@ -54,11 +54,11 @@ public final class Constants {
   public static final double FEEDER_MAX_ACCELERATION = 10000;
 
   public static final double CLIMBER_kS = 0;
-  public static final double CLIMBER_kV = 0;
-  public static final double CLIMBER_kG = 0;
-  public static final double CLIMBER_kP = 1;
+  public static final double CLIMBER_kV = 0.0;
+  public static final double CLIMBER_kG = 1.35;
+  public static final double CLIMBER_kP = 0.35;
   public static final double CLIMBER_kI = 0;
-  public static final double CLIMBER_kD = 0;
+  public static final double CLIMBER_kD = 0.03;
   public static final double CLIMBER_MAX_ACCELERATION = 1000;
 
   public static final double SHOOTER_kS = 0.0;
@@ -103,4 +103,7 @@ public final class Constants {
   public static final double PIVOT_CLEAR_SPEED = 1;
 
   public static final double CLIMBER_CLIMB_POSITION = 17;
+
+  public static final double SHOOT_ON_THE_MOVE_LEAD_ANGLE_FACTOR = 0.2;
+  public static final double SHOOT_ON_THE_MOVE_RPM_FACTOR = 200;
 }

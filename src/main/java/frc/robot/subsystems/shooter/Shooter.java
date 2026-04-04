@@ -1,11 +1,15 @@
 package frc.robot.subsystems.shooter;
 
+import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.geometry.Translation2d;
+import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.math.util.Units;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.util.PoseUtilities;
+import frc.robot.util.TargetRelativeVelocity;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedNetworkBoolean;
 import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
@@ -19,8 +23,10 @@ public class Shooter extends SubsystemBase {
     private double desiredRPM = 0;
     private boolean enabled = false;
     private static final LoggedNetworkNumber runShooterManually = new LoggedNetworkNumber( "/Tuning/ShooterManualRPM", 0 );
-    private static final LoggedNetworkNumber shooterRPMTrim = new LoggedNetworkNumber( "/Tuning/ShooterRPMTrim",0 );
+    private static final LoggedNetworkNumber shooterRPMTrim = new LoggedNetworkNumber( "/Tuning/ShooterRPMTrim",150 );
     private static final LoggedNetworkBoolean alwaysRunShooter = new LoggedNetworkBoolean( "/Tuning/ShooterAlwaysRun", false );
+    private static final LoggedNetworkNumber kShootLeadAngleFactor = new LoggedNetworkNumber( "/Tuning/ShootOnTheMove/rpmFactor", Constants.SHOOT_ON_THE_MOVE_RPM_FACTOR );
+
     private double rpmOverride = 0;
 
     DecimalFormat df = new DecimalFormat("#.###");
@@ -36,9 +42,13 @@ public class Shooter extends SubsystemBase {
 
         double distanceFromHub = PoseUtilities.getDistanceFromGoal( drive );
 
+        // The amount of deviation we can be while still scoring. This angle gets higher as the robot gets closer to the hub
         Constants.HUB_ANGLE_TOLERANCE = Rotation2d.fromRadians( Math.atan( 20.85 / Units.metersToInches(distanceFromHub) ) / 2 );
 
+        // Get the relative velocity of the robot to the hub
+        TargetRelativeVelocity targetRelativeVelocity = drive.getTargetRelativeVelocity();
 
+        double rpmAdjustment = -1 * kShootLeadAngleFactor.get() * targetRelativeVelocity.vTowardsTarget();
         if( enabled || alwaysRunShooter.get() ) {
             if( rpmOverride > 0 ){
                 desiredRPM = rpmOverride;
@@ -47,7 +57,7 @@ public class Shooter extends SubsystemBase {
                 desiredRPM = runShooterManually.get();
             } else {
                 // Run the shooter at the linearly interpolated value from the Constants table, and +/- whatever trim value that might be set
-                desiredRPM = Constants.SHOOTER_DISTANCE_TO_RPM_TABLE.get( distanceFromHub ) + shooterRPMTrim.get();
+                desiredRPM = Constants.SHOOTER_DISTANCE_TO_RPM_TABLE.get( distanceFromHub ) + shooterRPMTrim.get() + rpmAdjustment;
             }
         } else {
             desiredRPM = 0;
@@ -57,6 +67,9 @@ public class Shooter extends SubsystemBase {
         Logger.recordOutput("Shooter/Desired RPM", desiredRPM );
         Logger.recordOutput("Shooter/Is at Desired RPM", isShooterAtTargetRPM() );
         Logger.recordOutput("Shooter/Angle Difference To Hub Tolerance", Constants.HUB_ANGLE_TOLERANCE.getDegrees());
+        Logger.recordOutput("Shooter/Robot Approach Velocity Forward-Back", targetRelativeVelocity.vTowardsTarget() );
+        Logger.recordOutput("Shooter/Robot Approach Velocity Left-Right", targetRelativeVelocity.vSideways() );
+        Logger.recordOutput( "Shooter/Robot Shoot on the Move RPM Adjustment", rpmAdjustment );
 
         io.setShooterRPM( desiredRPM );
 

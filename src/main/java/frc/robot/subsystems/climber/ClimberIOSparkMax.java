@@ -47,6 +47,7 @@ public class ClimberIOSparkMax implements ClimberIO {
         inputs.currentElevatorPosition = sparkMax.getEncoder().getPosition();
         inputs.isBottomLimitSwitchActivated = sparkMax.getReverseLimitSwitch().isPressed();
         inputs.isTopLimitSwitchActivated = sparkMax.getForwardLimitSwitch().isPressed();
+        inputs.currentElevatorVelocity = sparkMax.getEncoder().getVelocity();
 
         if( inputs.isBottomLimitSwitchActivated ) {
             sparkMax.getEncoder().setPosition( 0 );

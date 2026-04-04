@@ -39,6 +39,8 @@ import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.Constants;
 import frc.robot.Constants.Mode;
 import frc.robot.util.LocalADStarAK;
+import frc.robot.util.PoseUtilities;
+import frc.robot.util.TargetRelativeVelocity;
 import org.littletonrobotics.junction.AutoLogOutput;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedNetworkBoolean;
@@ -74,6 +76,7 @@ public class Drive extends SubsystemBase {
 
   private final SwerveSetpointGenerator setpointGenerator;
   private SwerveSetpoint previousSetpoint;
+  private TargetRelativeVelocity targetRelativeVelocity;
 
   private LoggedNetworkBoolean requireFacingHubBeforeShooting = new LoggedNetworkBoolean( "/Tuning/RequireRobotToBeFacingHubToShoot", true );
 
@@ -192,6 +195,14 @@ public class Drive extends SubsystemBase {
 
     // Update gyro alert
     gyroDisconnectedAlert.set(!gyroInputs.connected && Constants.currentMode != Mode.SIM);
+
+    // Get the x and y components of how much we're approaching/leaving the hub
+    Pose2d currentRobotPose = getPose();
+    Pose2d targetPose = PoseUtilities.getGoalPose( currentRobotPose );
+    targetRelativeVelocity = PoseUtilities.calculateRelativeVelocity( ChassisSpeeds.fromFieldRelativeSpeeds( getChassisSpeeds(), currentRobotPose.getRotation() ),
+            currentRobotPose,
+            targetPose);
+
   }
 
   /**
@@ -367,5 +378,9 @@ public class Drive extends SubsystemBase {
 
   public boolean shouldRotateToHub() {
     return requireFacingHubBeforeShooting.get();
+  }
+
+  public TargetRelativeVelocity getTargetRelativeVelocity(){
+    return targetRelativeVelocity;
   }
 }

@@ -7,6 +7,7 @@ public interface ClimberIO {
     @AutoLog
     public class ClimberIOInputs{
         double currentElevatorPosition = 0;
+        double currentElevatorVelocity = 0;
         boolean hasBeenHomed = false;
         boolean isTopLimitSwitchActivated = false;
         boolean isBottomLimitSwitchActivated = false;

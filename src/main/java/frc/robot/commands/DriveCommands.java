@@ -26,8 +26,10 @@ import frc.robot.Constants;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.DriveConstants;
 import frc.robot.util.PoseUtilities;
+import frc.robot.util.TargetRelativeVelocity;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedNetworkBoolean;
+import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
@@ -51,7 +53,7 @@ public class DriveCommands {
 
 
     private static final LoggedNetworkBoolean isRobotCentricMode = new LoggedNetworkBoolean( "/Tuning/RobotCentricMode", false );
-
+    private static final LoggedNetworkNumber kShootLeadAngleFactor = new LoggedNetworkNumber( "/Tuning/ShootOnTheMove/strafeFactor", Constants.SHOOT_ON_THE_MOVE_LEAD_ANGLE_FACTOR );
     // Create PID controller
     private final static ProfiledPIDController angleController =
             new ProfiledPIDController(
@@ -123,6 +125,8 @@ public class DriveCommands {
                     Logger.recordOutput( "Drive/Is Robot Facing Hub", drive.isRobotFacingHub() );
                     Logger.recordOutput( "Drive/AutoAimGoalPose", PoseUtilities.getGoalPose( drive.getPose() ) );
 
+                    TargetRelativeVelocity targetRelativeVelocity = drive.getTargetRelativeVelocity();
+                    angleRelative += targetRelativeVelocity.vSideways() * kShootLeadAngleFactor.get();
 
                     if( rotateToTag.getAsBoolean() && drive.shouldRotateToHub() ) {
                         omega = angleController.calculate(
@@ -145,6 +149,9 @@ public class DriveCommands {
                     }
                     if( goSlowSupplier.getAsBoolean() == true ) {
                         multiplier = 0.25;
+                    }
+                    if( rotateToTag.getAsBoolean() == true ) {
+                        //multiplier = 0.15;
                     }
                     ChassisSpeeds speeds =
                             new ChassisSpeeds(

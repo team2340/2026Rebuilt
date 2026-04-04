@@ -17,7 +17,7 @@ public class ClimberIOSim implements ClimberIO {
     DCMotor motorSim = DCMotor.getNEO(1);
     SparkMax max = new SparkMax(12, SparkLowLevel.MotorType.kBrushless);
     SparkMaxSim sparkMaxSim = new SparkMaxSim( max, motorSim );
-    ElevatorSim elevatorSim = new ElevatorSim( motorSim, 20, 3, 0.1, 0, 1, true, 0 );
+    ElevatorSim elevatorSim = new ElevatorSim( motorSim, 10, 3, 0.1, 0, 1, true, 0 );
 
 
     Mechanism2d mech = new Mechanism2d(2, 2);
@@ -39,6 +39,7 @@ public class ClimberIOSim implements ClimberIO {
 
         inputs.isTopLimitSwitchActivated = inputs.currentElevatorPosition >= 100;
         inputs.isBottomLimitSwitchActivated = inputs.currentElevatorPosition <= 0;
+        inputs.currentElevatorVelocity = max.getEncoder().getVelocity();
 
         elevatorMechanism.setLength( elevatorSim.getPositionMeters() );
     }
