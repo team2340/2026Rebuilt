@@ -26,12 +26,12 @@ public class VisionConstants {
           Units.inchesToMeters( 11.822 ),
           Units.inchesToMeters( 11.109 ),
           Units.inchesToMeters( 6.780 ),
-          new Rotation3d(0.0, Units.degreesToRadians(-10), Units.degreesToRadians(10)));
+          new Rotation3d(0.0, Units.degreesToRadians(-25), Units.degreesToRadians(10)));
   public static Transform3d robotToCamera1 = new Transform3d(
           Units.inchesToMeters( 11.822 ),
           Units.inchesToMeters( -11.109 ),
           Units.inchesToMeters( 6.780 ),
-          new Rotation3d(0.0, Units.degreesToRadians(-10), Units.degreesToRadians(-10)));
+          new Rotation3d(0.0, Units.degreesToRadians(-25), Units.degreesToRadians(-10)));
 
   // Basic filtering thresholds
   public static double maxAmbiguity = 0.3;

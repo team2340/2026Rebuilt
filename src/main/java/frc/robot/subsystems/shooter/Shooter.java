@@ -23,7 +23,7 @@ public class Shooter extends SubsystemBase {
     private double desiredRPM = 0;
     private boolean enabled = false;
     private static final LoggedNetworkNumber runShooterManually = new LoggedNetworkNumber( "/Tuning/ShooterManualRPM", 0 );
-    private static final LoggedNetworkNumber shooterRPMTrim = new LoggedNetworkNumber( "/Tuning/ShooterRPMTrim",150 );
+    private static final LoggedNetworkNumber shooterRPMTrim = new LoggedNetworkNumber( "/Tuning/ShooterRPMTrim",0 );
     private static final LoggedNetworkBoolean alwaysRunShooter = new LoggedNetworkBoolean( "/Tuning/ShooterAlwaysRun", false );
     private static final LoggedNetworkNumber kShootLeadAngleFactor = new LoggedNetworkNumber( "/Tuning/ShootOnTheMove/rpmFactor", Constants.SHOOT_ON_THE_MOVE_RPM_FACTOR );
 
