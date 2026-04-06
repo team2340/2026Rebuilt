@@ -16,16 +16,16 @@
     },
     {
       "anchor": {
-        "x": 2.3641931818181816,
-        "y": 4.447272727272727
+        "x": 2.2415074508101855,
+        "y": 4.908407407407408
       },
       "prevControl": {
-        "x": 2.4521222053228637,
-        "y": 4.681299407002866
+        "x": 2.3294364743148677,
+        "y": 5.142434087137547
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "Shoot [LEFT]"
     }
   ],
   "rotationTargets": [],
@@ -42,7 +42,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": -21.571307191254597
+    "rotation": -21.928246933663402
   },
   "reversed": false,
   "folder": null,

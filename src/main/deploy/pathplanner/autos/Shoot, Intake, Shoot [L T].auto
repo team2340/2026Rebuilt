@@ -7,19 +7,26 @@
         {
           "type": "path",
           "data": {
-            "pathName": "Start - SHooo [Right]"
+            "pathName": "Start [L T]- Shoot [L]"
           }
         },
         {
-          "type": "named",
+          "type": "race",
           "data": {
-            "name": "Shoot"
-          }
-        },
-        {
-          "type": "path",
-          "data": {
-            "pathName": "SHooo - Start [Right]"
+            "commands": [
+              {
+                "type": "named",
+                "data": {
+                  "name": "Shoot"
+                }
+              },
+              {
+                "type": "wait",
+                "data": {
+                  "waitTime": 3.0
+                }
+              }
+            ]
           }
         },
         {
@@ -29,7 +36,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "Start - Neutral [Right]"
+                  "pathName": "Shoot - Neutral [L]"
                 }
               },
               {
@@ -44,7 +51,7 @@
         {
           "type": "path",
           "data": {
-            "pathName": "Neutral Shoot"
+            "pathName": "Neutral to Alliance [Left] B"
           }
         },
         {
@@ -52,15 +59,15 @@
           "data": {
             "commands": [
               {
-                "type": "wait",
-                "data": {
-                  "waitTime": 20.0
-                }
-              },
-              {
                 "type": "named",
                 "data": {
                   "name": "Shoot"
+                }
+              },
+              {
+                "type": "wait",
+                "data": {
+                  "waitTime": 30.0
                 }
               }
             ]

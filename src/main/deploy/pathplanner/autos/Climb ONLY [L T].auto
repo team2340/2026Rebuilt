@@ -1,0 +1,31 @@
+{
+  "version": "2025.0",
+  "command": {
+    "type": "sequential",
+    "data": {
+      "commands": [
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Start [L T] - Climb Lineup"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Climb Lineup - Climb Prep"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Climb Prep - Climb"
+          }
+        }
+      ]
+    }
+  },
+  "resetOdom": true,
+  "folder": null,
+  "choreoAuto": false
+}

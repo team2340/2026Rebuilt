@@ -19,13 +19,7 @@
         {
           "type": "path",
           "data": {
-            "pathName": "SHooo - Start [Right]"
-          }
-        },
-        {
-          "type": "path",
-          "data": {
-            "pathName": "Start - Neutral [Right]"
+            "pathName": "Shoot - Neutral [R]"
           }
         },
         {

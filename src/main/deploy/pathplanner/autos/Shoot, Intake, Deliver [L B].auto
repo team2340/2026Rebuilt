@@ -36,26 +36,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "Shoot - Start [Left] B"
-                }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "Intake"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "type": "race",
-          "data": {
-            "commands": [
-              {
-                "type": "path",
-                "data": {
-                  "pathName": "Start - Neutral [Left] B"
+                  "pathName": "Shoot - Neutral [L]"
                 }
               },
               {
@@ -86,7 +67,7 @@
               {
                 "type": "wait",
                 "data": {
-                  "waitTime": 20.0
+                  "waitTime": 30.0
                 }
               }
             ]

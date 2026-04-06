@@ -3,35 +3,47 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 1.5808749999999998,
-        "y": 4.199909090909091
+        "x": 3.2299659090909087,
+        "y": 4.065920454545455
       },
       "prevControl": null,
       "nextControl": {
-        "x": 2.5808750000000025,
-        "y": 4.199909090909091
+        "x": 3.0341363636363634,
+        "y": 3.7464090909090917
       },
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "Climb Lineup"
     },
     {
       "anchor": {
-        "x": 2.271431818181818,
-        "y": 4.199909090909091
+        "x": 2.044681818181818,
+        "y": 3.282602272727273
       },
       "prevControl": {
-        "x": 1.271431818181818,
-        "y": 4.199909090909091
+        "x": 2.456954545454545,
+        "y": 3.282602272727273
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "Climb prep"
     }
   ],
-  "rotationTargets": [],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.7798742138364779,
+      "rotationDegrees": 0.0
+    }
+  ],
   "constraintZones": [],
   "pointTowardsZones": [],
-  "eventMarkers": [],
+  "eventMarkers": [
+    {
+      "name": "",
+      "waypointRelativePos": 0,
+      "endWaypointRelativePos": null,
+      "command": null
+    }
+  ],
   "globalConstraints": {
     "maxVelocity": 4.0,
     "maxAcceleration": 3.0,
@@ -42,13 +54,13 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 88.6677801461303
+    "rotation": 90.0
   },
   "reversed": false,
   "folder": null,
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 91.2188752351313
+    "rotation": 0.0
   },
   "useDefaultConstraints": true
 }

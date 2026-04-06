@@ -23,26 +23,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "SHooo - Start [Right]"
-                }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "Intake"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "type": "race",
-          "data": {
-            "commands": [
-              {
-                "type": "path",
-                "data": {
-                  "pathName": "Start - Neutral [Right]"
+                  "pathName": "Shoot - Neutral [R]"
                 }
               },
               {
@@ -61,9 +42,22 @@
           }
         },
         {
-          "type": "named",
+          "type": "race",
           "data": {
-            "name": "Shoot"
+            "commands": [
+              {
+                "type": "named",
+                "data": {
+                  "name": "Shoot"
+                }
+              },
+              {
+                "type": "wait",
+                "data": {
+                  "waitTime": 30.0
+                }
+              }
+            ]
           }
         }
       ]
