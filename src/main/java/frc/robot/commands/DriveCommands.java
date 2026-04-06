@@ -26,8 +26,10 @@ import frc.robot.Constants;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.DriveConstants;
 import frc.robot.util.PoseUtilities;
+import frc.robot.util.TargetRelativeVelocity;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedNetworkBoolean;
+import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
@@ -40,10 +42,10 @@ import java.util.function.Supplier;
 public class DriveCommands {
     private static final double SLOW_SPEED_MULTIPLIER = 0.50;
     private static final double DEADBAND = 0.1;
-    private static final double ANGLE_KP = 2.3;
-    private static final double ANGLE_KD = 0.05;
+    private static final double ANGLE_KP = 3.5;
+    private static final double ANGLE_KD = 0.01;
     private static final double ANGLE_MAX_VELOCITY = 10;
-    private static final double ANGLE_MAX_ACCELERATION = 10;
+    private static final double ANGLE_MAX_ACCELERATION = 80;
     private static final double FF_START_DELAY = 2.0; // Secs
     private static final double FF_RAMP_RATE = 0.1; // Volts/Sec
     private static final double WHEEL_RADIUS_MAX_VELOCITY = 0.25; // Rad/Sec
@@ -51,7 +53,7 @@ public class DriveCommands {
 
 
     private static final LoggedNetworkBoolean isRobotCentricMode = new LoggedNetworkBoolean( "/Tuning/RobotCentricMode", false );
-
+    private static final LoggedNetworkNumber kShootLeadAngleFactor = new LoggedNetworkNumber( "/Tuning/ShootOnTheMove/strafeFactor", Constants.SHOOT_ON_THE_MOVE_LEAD_ANGLE_FACTOR );
     // Create PID controller
     private final static ProfiledPIDController angleController =
             new ProfiledPIDController(
@@ -123,6 +125,8 @@ public class DriveCommands {
                     Logger.recordOutput( "Drive/Is Robot Facing Hub", drive.isRobotFacingHub() );
                     Logger.recordOutput( "Drive/AutoAimGoalPose", PoseUtilities.getGoalPose( drive.getPose() ) );
 
+                    TargetRelativeVelocity targetRelativeVelocity = drive.getTargetRelativeVelocity();
+                    angleRelative += targetRelativeVelocity.vSideways() * kShootLeadAngleFactor.get();
 
                     if( rotateToTag.getAsBoolean() && drive.shouldRotateToHub() ) {
                         omega = angleController.calculate(
@@ -145,6 +149,9 @@ public class DriveCommands {
                     }
                     if( goSlowSupplier.getAsBoolean() == true ) {
                         multiplier = 0.25;
+                    }
+                    if( rotateToTag.getAsBoolean() == true ) {
+                        //multiplier = 0.15;
                     }
                     ChassisSpeeds speeds =
                             new ChassisSpeeds(

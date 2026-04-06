@@ -18,7 +18,7 @@ public class Climb extends Command {
 
     @Override
     public void execute() {
-        climber.goToBottomPosition();
+        climber.goToClimbPosition();
     }
 
     @Override

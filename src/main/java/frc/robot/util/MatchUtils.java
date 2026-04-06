@@ -1,19 +1,35 @@
 package frc.robot.util;
 
+import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import org.littletonrobotics.junction.AutoLogOutput;
 import org.littletonrobotics.junction.Logger;
 
 import java.util.Optional;
+import java.util.function.Supplier;
 
 public class MatchUtils extends SubsystemBase {
     private double timeToNextShift = 0;
+
+    private final Alert driverControllerNotConnected = new Alert( "Driver controller not connected!", Alert.AlertType.kError );
+    private final Alert streamDeckNotConnected = new Alert( "Stream Deck not connected!", Alert.AlertType.kError );
+
+    private final Supplier<Boolean> driverControllerConnectedSupplier;
+    private final Supplier<Boolean> streamDeckConnectedSupplier;
+
+    public MatchUtils( Supplier<Boolean> driverControllerConnectedSupplier, Supplier<Boolean> streamDeckConnectedSupplier ) {
+        this.driverControllerConnectedSupplier = driverControllerConnectedSupplier;
+        this.streamDeckConnectedSupplier = streamDeckConnectedSupplier;
+    }
 
     @Override
     public void periodic() {
         Logger.recordOutput( "MatchUtils/IsHubActive", isHubActive() );
         Logger.recordOutput( "MatchUtils/TimeToNextShift", Math.round( timeToNextShift ) );
+
+        driverControllerNotConnected.set( !driverControllerConnectedSupplier.get() );
+        streamDeckNotConnected.set( !streamDeckConnectedSupplier.get() );
     }
 
     @AutoLogOutput

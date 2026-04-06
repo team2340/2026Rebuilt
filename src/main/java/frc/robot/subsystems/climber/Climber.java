@@ -1,6 +1,11 @@
 package frc.robot.subsystems.climber;
 
+import edu.wpi.first.math.MathUtil;
+import edu.wpi.first.math.controller.ElevatorFeedforward;
+import edu.wpi.first.math.controller.ProfiledPIDController;
+import edu.wpi.first.math.trajectory.TrapezoidProfile;
 import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 import org.littletonrobotics.junction.Logger;
@@ -9,58 +14,69 @@ public class Climber extends SubsystemBase {
     private final ClimberIOInputsAutoLogged inputs = new ClimberIOInputsAutoLogged();
     private final ClimberIO climberIO;
 
-    private boolean latchHomed = false;
-    private int latchCounter = 0;
+    private boolean runPIDControl = false;
+    ProfiledPIDController pidController = new ProfiledPIDController(
+            Constants.CLIMBER_kP,
+            Constants.CLIMBER_kI,
+            Constants.CLIMBER_kD,
+            new TrapezoidProfile.Constraints( 100, Constants.CLIMBER_MAX_ACCELERATION )
+    );
 
-    private boolean doLatch = false;
+    ElevatorFeedforward elevatorFeedforward = new ElevatorFeedforward(
+            Constants.CLIMBER_kS,
+            Constants.CLIMBER_kG,
+            Constants.CLIMBER_kV
+    );
 
     public Climber( ClimberIO climberIO ) {
         this.climberIO = climberIO;
+        SmartDashboard.putData( "Climber PID Controller", pidController );
     }
     @Override
     public void periodic() {
         climberIO.updateInputs( inputs );
 
-        if( !latchHomed ) {
-            if(( inputs.latchCurrent > 0.2 || inputs.latchSpeed > -10) && latchCounter > 10) {
-                latchHomed = true;
-                climberIO.runLatch( 0 );
-                climberIO.setLatchZero();
-            } else {
-                if( DriverStation.isEnabled()){
-                    climberIO.runLatch( -0.02 );
-                    latchCounter+= 1;
-                }
-            }
-        } else {
-            if( doLatch && inputs.latchPosition < 1.57 ) {
-                climberIO.runLatch( 0.2 );
-            } else {
-                climberIO.runLatch( 0 );
-                doLatch = false;
-            }
-        }
-
         if( inputs.isBottomLimitSwitchActivated || inputs.isTopLimitSwitchActivated ) {
             inputs.hasBeenHomed = true;
         }
 
+        if( inputs.hasBeenHomed && runPIDControl ){
+            double voltage = MathUtil.clamp( elevatorFeedforward.calculate( pidController.getSetpoint().velocity ) + pidController.calculate( inputs.currentElevatorPosition ), -12, 12 );
+            climberIO.setElevatorVoltage( voltage );
+        }
+
         Logger.processInputs("Climber", inputs);
-        Logger.recordOutput( "Climber/LatchHomed", latchHomed );
+        Logger.recordOutput( "Climber/ElevatorGoalPosition", pidController.getGoal().position );
     }
 
     public void stopElevator(){
         climberIO.setElevatorSpeed( 0 );
+        pidController.setGoal( inputs.currentElevatorPosition );
+        pidController.reset( inputs.currentElevatorPosition );
+        runPIDControl = true;
     }
 
     public void goToTopPosition(){
-        if( inputs.latchPosition < 1) {
-            climberIO.setElevatorSpeed( 0.55 );
+        climberIO.setElevatorSpeed( 0.55 );
+        runPIDControl = false;
+    }
+
+    public void goToClimbPosition() {
+        if( inputs.hasBeenHomed ) {
+            if( pidController.getGoal().position != Constants.CLIMBER_CLIMB_POSITION ) {
+                pidController.setGoal( Constants.CLIMBER_CLIMB_POSITION );
+                pidController.reset( inputs.currentElevatorPosition );
+                runPIDControl = true;
+            }
+        } else {
+            runPIDControl = false;
+            climberIO.setElevatorSpeed( -0.5 );
         }
     }
 
     public void goToBottomPosition(){
         climberIO.setElevatorSpeed( -0.5 );
+        runPIDControl = false;
     }
 
     public boolean isAtTopPosition() {
@@ -71,14 +87,4 @@ public class Climber extends SubsystemBase {
         return inputs.currentElevatorPosition;
     }
 
-
-    public void startLatch() {
-        if( inputs.currentElevatorPosition < Constants.CLIMBER_CLIMB_POSITION && inputs.hasBeenHomed){
-            doLatch = true;
-        }
-    }
-    public void stopLatch(){
-        climberIO.runLatch( 0 );
-        doLatch = false;
-    }
 }

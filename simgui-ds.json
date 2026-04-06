@@ -26,7 +26,7 @@
       "buttonKeys": [
         90,
         88,
-        67,
+        -1,
         86,
         66,
         78
@@ -57,12 +57,15 @@
         }
       ],
       "axisCount": 2,
-      "buttonCount": 4,
+      "buttonCount": 7,
       "buttonKeys": [
         77,
         44,
-        46,
-        47
+        80,
+        67,
+        -1,
+        -1,
+        84
       ],
       "povCount": 0
     },
@@ -98,6 +101,9 @@
   "robotJoysticks": [
     {
       "guid": "Keyboard0"
+    },
+    {
+      "guid": "Keyboard1"
     }
   ]
 }

@@ -11,9 +11,10 @@ public class Feeder extends SubsystemBase {
     private boolean runFeeder = false;
     private long counter = 0;
 
-    private final LoggedNetworkNumber feedDuration = new LoggedNetworkNumber( "/Tuning/Feeder/feedDuration", 100 );
-    private final LoggedNetworkNumber feedReverseDuration = new LoggedNetworkNumber( "/Tuning/Feeder/feedReverseDuration", 20 );
+    private final LoggedNetworkNumber feedDuration = new LoggedNetworkNumber( "/Tuning/Feeder/feedDuration", 10000 );
+    private final LoggedNetworkNumber feedReverseDuration = new LoggedNetworkNumber( "/Tuning/Feeder/feedReverseDuration", 0 );
 
+    private final LoggedNetworkNumber feedRPM = new LoggedNetworkNumber( "/Tuning/Feeder/RPM", 5500 );
     public Feeder( FeederIO io) {
         this.io = io;
     }
@@ -28,7 +29,7 @@ public class Feeder extends SubsystemBase {
             counter = 0;
         } else {
             if( counter <= feedDuration.get() ) {
-                desiredRPM = 2500;
+                desiredRPM = (int) Math.round(feedRPM.get() );
             } else if( counter > feedDuration.get() ) {
                 desiredRPM = -2500;
             }

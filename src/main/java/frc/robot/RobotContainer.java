@@ -22,6 +22,7 @@ import frc.robot.commands.*;
 import frc.robot.subsystems.LEDS;
 import frc.robot.subsystems.climber.Climber;
 import frc.robot.subsystems.climber.ClimberIO;
+import frc.robot.subsystems.climber.ClimberIOSim;
 import frc.robot.subsystems.climber.ClimberIOSparkMax;
 import frc.robot.subsystems.drive.*;
 import frc.robot.subsystems.feeder.Feeder;
@@ -66,8 +67,9 @@ public class RobotContainer {
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
-    CameraServer.startAutomaticCapture();
-    MatchUtils matchUtils = new MatchUtils();
+    //CameraServer.startAutomaticCapture();
+    MatchUtils matchUtils = new MatchUtils( controller::isConnected, streamDeck::isConnected );
+
     switch (Constants.currentMode) {
       case REAL:
         // Real robot, instantiate hardware IO implementations
@@ -115,7 +117,7 @@ public class RobotContainer {
 
         intake = new Intake( new IntakeIOSim() );
 
-        climber = new Climber( new ClimberIO() {} );
+        climber = new Climber( new ClimberIOSim() );
         break;
 
       default:
@@ -243,15 +245,8 @@ public class RobotContainer {
     Command climb = new Climb( climber );
     streamDeck.button( 4 ).whileTrue( climb );
 
-    // Latch
-    Command latch = new Latch( climber );
-    streamDeck.button( 5 ).onTrue( Commands.race(
-            latch,
-            new WaitCommand( 1 )
-    )).onFalse( new InstantCommand( climber::stopLatch ) );
-
-    streamDeck.button( 7 ).onTrue( new InstantCommand( climber::goToTopPosition ) ).onFalse( new InstantCommand( climber::stopElevator ) );
     streamDeck.button( 6 ).onTrue( new InstantCommand( climber::goToBottomPosition ) ).onFalse( new InstantCommand( climber::stopElevator ) );
+    streamDeck.button( 7 ).onTrue( new InstantCommand( climber::goToTopPosition ) ).onFalse( new InstantCommand( climber::stopElevator ) );
 
 
   }

@@ -18,8 +18,10 @@ import edu.wpi.first.wpilibj.smartdashboard.Mechanism2d;
 import edu.wpi.first.wpilibj.smartdashboard.MechanismLigament2d;
 import edu.wpi.first.wpilibj.smartdashboard.MechanismRoot2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import frc.robot.Constants;
 import frc.robot.util.FlywheelVisualizer;
 import frc.robot.util.SparkUtil;
+import frc.robot.util.TunableSparkMaxClosedLoop;
 
 public class ShooterIOSim implements ShooterIO{
     DCMotor motorSim = DCMotor.getNEO(2);
@@ -29,6 +31,17 @@ public class ShooterIOSim implements ShooterIO{
 
     // Visualization
     FlywheelVisualizer shooterVisualizer = new FlywheelVisualizer("Shooter");
+
+    TunableSparkMaxClosedLoop tunableSparkMaxClosedLoop = new TunableSparkMaxClosedLoop( "Shooter",
+            0,
+            Constants.SHOOTER_MAX_ACCELERATION,
+            Constants.SHOOTER_kS,
+            Constants.SHOOTER_kA,
+            Constants.SHOOTER_kV,
+            Constants.SHOOTER_kP,
+            Constants.SHOOTER_kI,
+            Constants.SHOOTER_kD);
+
 
     public ShooterIOSim() {
         SparkMaxConfig config = new SparkMaxConfig();
@@ -52,6 +65,11 @@ public class ShooterIOSim implements ShooterIO{
 
     @Override
     public void updateInputs( ShooterIOInputs inputs ) {
+
+        if( tunableSparkMaxClosedLoop.isChanged() ) {
+            System.out.println("Changing Shooter Tuning Values");
+        }
+
         inputs.isConnected = true;
 
         flywheelSim.setInput(  sparkMaxSim.getAppliedOutput() * RoboRioSim.getVInVoltage() );

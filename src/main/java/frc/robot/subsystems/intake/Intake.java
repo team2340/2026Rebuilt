@@ -15,7 +15,7 @@ public class Intake extends SubsystemBase {
     public enum ArmPosition {
         UP(0.580),
         SMALL_UP(0.80),
-        HALF_UP(0.730),
+        HALF_UP(0.700),
         DOWN(0.830);
 
         public final double encoderPosition;
@@ -109,6 +109,10 @@ public class Intake extends SubsystemBase {
         tuningPivotSpeed.set( speed );
     }
     public void setIntakePosition( double position ) {
+        if( position < ArmPosition.UP.encoderPosition && position != 0) {
+            position = ArmPosition.UP.encoderPosition;
+        }
+
         intakePivotGoalPosition = position;
         pivotPIDController.reset( inputs.pivotPosition );
         pivotPIDController.setGoal( intakePivotGoalPosition );

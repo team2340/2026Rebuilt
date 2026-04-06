@@ -10,26 +10,45 @@ import com.revrobotics.spark.config.SparkBaseConfig;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import frc.robot.Constants;
 import frc.robot.util.SparkUtil;
+import frc.robot.util.TunableSparkMaxClosedLoop;
 
 public class ShooterIOSparkMax implements ShooterIO{
 
     SparkMax sparkMax = new SparkMax( 10, SparkLowLevel.MotorType.kBrushless );
     SparkMax sparkMax2 = new SparkMax( 9, SparkLowLevel.MotorType.kBrushless );
 
+    TunableSparkMaxClosedLoop tunableSparkMaxClosedLoop = new TunableSparkMaxClosedLoop( "Shooter",
+        0,
+        Constants.SHOOTER_MAX_ACCELERATION,
+        Constants.SHOOTER_kS,
+        Constants.SHOOTER_kA,
+        Constants.SHOOTER_kV,
+        Constants.SHOOTER_kP,
+        Constants.SHOOTER_kI,
+        Constants.SHOOTER_kD);
+
     public ShooterIOSparkMax() {
+        configureSparkMax();
+    }
+
+    private void configureSparkMax(){
         SparkMaxConfig config = new SparkMaxConfig();
         config.idleMode( SparkBaseConfig.IdleMode.kCoast );
         config.closedLoop
                 .feedbackSensor( FeedbackSensor.kPrimaryEncoder )
-                .pid( Constants.SHOOTER_kP,Constants.SHOOTER_kI, Constants.SHOOTER_kD )
+                .pid( tunableSparkMaxClosedLoop.getkP(), tunableSparkMaxClosedLoop.getkI(), tunableSparkMaxClosedLoop.getkD() )
                 .feedForward
-                .kV( Constants.SHOOTER_kV )
-                .kA( Constants.SHOOTER_kA )
-                .kS( Constants.SHOOTER_kS );
+                .kV( tunableSparkMaxClosedLoop.getkV() )
+                .kA( tunableSparkMaxClosedLoop.getkA() )
+                .kS( tunableSparkMaxClosedLoop.getkS() );
 
-        config.closedLoop.maxMotion
-                .maxAcceleration( Constants.SHOOTER_MAX_ACCELERATION );
-        config.smartCurrentLimit( 40 );
+        config.encoder
+                .uvwMeasurementPeriod(8)
+                .quadratureAverageDepth(2)
+                .quadratureMeasurementPeriod(8);
+
+        config.closedLoop.maxMotion.maxAcceleration( tunableSparkMaxClosedLoop.getMaxAccel() );
+        config.smartCurrentLimit( 80 );
         config.voltageCompensation( 12.0 );
         config.inverted( true );
 
@@ -40,12 +59,16 @@ public class ShooterIOSparkMax implements ShooterIO{
 
         SparkUtil.tryUntilOk( sparkMax, 10, () -> sparkMax.configure( config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters ) );
         SparkUtil.tryUntilOk( sparkMax2, 10, () -> sparkMax2.configure( followerConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters ));
-
     }
 
     @Override
     public void updateInputs( ShooterIOInputs inputs ) {
         inputs.shooterRPM = sparkMax.getEncoder().getVelocity();
+
+        if( tunableSparkMaxClosedLoop.isChanged() ) {
+            System.out.println("Changing Shooter Tuning Values");
+            configureSparkMax();
+        }
     }
 
     @Override
