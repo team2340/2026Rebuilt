@@ -1,0 +1,100 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 3.621625,
+        "y": 0.5925227272727271
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 2.498181818181818,
+        "y": 0.5822159090909088
+      },
+      "isLocked": false,
+      "linkedName": "Start [Right]"
+    },
+    {
+      "anchor": {
+        "x": 7.125943181818181,
+        "y": 0.9738750000000005
+      },
+      "prevControl": {
+        "x": 6.457362926136363,
+        "y": 0.49267542613636417
+      },
+      "nextControl": {
+        "x": 7.7945234375,
+        "y": 1.4550745738636368
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 7.826806818181819,
+        "y": 3.303215909090909
+      },
+      "prevControl": {
+        "x": 7.713431818181817,
+        "y": 2.241613636363637
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "Neutral Collect [Right]"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.6940639269406392,
+      "rotationDegrees": 0.0
+    },
+    {
+      "waypointRelativePos": 1.0410958904109573,
+      "rotationDegrees": -142.55821259177574
+    }
+  ],
+  "constraintZones": [
+    {
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 0.95,
+      "maxWaypointRelativePos": 1.984429065743945,
+      "constraints": {
+        "maxVelocity": 1.0,
+        "maxAcceleration": 3.0,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
+  "pointTowardsZones": [],
+  "eventMarkers": [
+    {
+      "name": "Intake",
+      "waypointRelativePos": 0.15,
+      "endWaypointRelativePos": 3.0,
+      "command": null
+    }
+  ],
+  "globalConstraints": {
+    "maxVelocity": 3.0,
+    "maxAcceleration": 3.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": -91.36392753160305
+  },
+  "reversed": false,
+  "folder": null,
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 1.2188752351313545
+  },
+  "useDefaultConstraints": true
+}

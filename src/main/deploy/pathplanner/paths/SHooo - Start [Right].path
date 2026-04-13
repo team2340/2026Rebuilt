@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 2.3641931818181816,
-        "y": 2.756954545454546
+        "x": 3.0856704545454545,
+        "y": 1.1800113636363643
       },
       "prevControl": null,
       "nextControl": {
-        "x": 2.391431582036789,
-        "y": 2.508442836367165
+        "x": 3.2624471498420906,
+        "y": 1.0032346683397264
       },
       "isLocked": false,
       "linkedName": "Shoot [Right]"
@@ -20,20 +20,25 @@
         "y": 0.6749772727272727
       },
       "prevControl": {
-        "x": 2.456954545454545,
-        "y": 0.8708068181818183
+        "x": 3.1165909090909087,
+        "y": 1.2315454545454543
       },
       "nextControl": null,
       "isLocked": false,
       "linkedName": "Neutral Enter Right"
     }
   ],
-  "rotationTargets": [],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.4155251141552511,
+      "rotationDegrees": 143.7535794312633
+    }
+  ],
   "constraintZones": [],
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 4.0,
+    "maxVelocity": 3.0,
     "maxAcceleration": 3.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
@@ -48,7 +53,7 @@
   "folder": null,
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 31.184974658738476
+    "rotation": 73.1785901099592
   },
   "useDefaultConstraints": true
 }
