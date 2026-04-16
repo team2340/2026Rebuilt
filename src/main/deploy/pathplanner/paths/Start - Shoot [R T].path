@@ -8,24 +8,24 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 2.6218636363636363,
-        "y": 1.3449204545454554
+        "x": 3.1475113636363634,
+        "y": 0.8501931818181822
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 2.1168295454545456,
-        "y": 2.9115568181818183
+        "x": 2.6837045454545447,
+        "y": 1.272772727272727
       },
       "prevControl": {
-        "x": 2.219897727272727,
-        "y": 2.3652954545454543
+        "x": 2.8692272727272723,
+        "y": 0.8605000000000007
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "Shoot [Right]"
     }
   ],
   "rotationTargets": [],
@@ -33,7 +33,7 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 3.0,
+    "maxVelocity": 4.0,
     "maxAcceleration": 3.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
@@ -42,7 +42,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 17.102728969052407
+    "rotation": 70.25316339457387
   },
   "reversed": false,
   "folder": null,
