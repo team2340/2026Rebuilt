@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 7.826806818181819,
-        "y": 5.11721590909091
+        "x": 7.981409090909091,
+        "y": 4.828625
       },
       "prevControl": null,
       "nextControl": {
-        "x": 7.579443181818181,
-        "y": 5.519181818181819
+        "x": 7.734045454545454,
+        "y": 5.230590909090909
       },
       "isLocked": false,
       "linkedName": "Neutral Collect [Left]"
