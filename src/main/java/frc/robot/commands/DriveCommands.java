@@ -51,9 +51,10 @@ public class DriveCommands {
     private static final double WHEEL_RADIUS_MAX_VELOCITY = 0.25; // Rad/Sec
     private static final double WHEEL_RADIUS_RAMP_RATE = 0.05; // Rad/Sec^2
 
-
+    private static final LoggedNetworkBoolean slowModeOverride = new LoggedNetworkBoolean( "/Tuning/SlowDrive", false );
     private static final LoggedNetworkBoolean isRobotCentricMode = new LoggedNetworkBoolean( "/Tuning/RobotCentricMode", false );
     private static final LoggedNetworkNumber kShootLeadAngleFactor = new LoggedNetworkNumber( "/Tuning/ShootOnTheMove/strafeFactor", Constants.SHOOT_ON_THE_MOVE_LEAD_ANGLE_FACTOR );
+
     // Create PID controller
     private final static ProfiledPIDController angleController =
             new ProfiledPIDController(
@@ -147,7 +148,7 @@ public class DriveCommands {
                     if( goFastSupplier.getAsBoolean() == true ) {
                         multiplier = 1.0;
                     }
-                    if( goSlowSupplier.getAsBoolean() == true ) {
+                    if( goSlowSupplier.getAsBoolean() == true || slowModeOverride.getAsBoolean() == true ) {
                         multiplier = 0.25;
                     }
                     if( rotateToTag.getAsBoolean() == true ) {
